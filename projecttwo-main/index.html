@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Holy family University</title>
+</head>
+<body>
+    <nav class="navbar">
+<div class="nav-container">
+    <!-- lOGO -->
+    <a href="#" id="brand-logo">Holy Family University</a>
+    
+    <!-- NAVIGATION LINKS -->
+    <ul class="nav-links">
+        <li><a href="">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="https://www.holyfamily.edu/self-service">Services</a></li>
+        <li><a href="">Contact</a></li>
+        
+    </ul>
+</div>
+    </nav>
+</body>
+</html>
+
+
+
+from django.views.generic import DetailView
+from .models import Blog
+
+class BlogDetailView(DetailView):
+    model = Blog
+    template_name = 'blog/detail.html'
+    context_object_name = 'blog'
+    slug_field = 'slug'
+    slug_url_kwarg = 'slug'
+
+
+    from django.urls import path
+from .views import BlogDetailView
+
+urlpatterns = [
+    path('blog/<slug:slug>/', BlogDetailView.as_view(), name='blog_detail'),
+]
